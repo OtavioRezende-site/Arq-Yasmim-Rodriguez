@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.body)document.body.classList.add('loaded')},2800)});</script>
 <title>Yasmim Rodriguez Interiores e Consultoria no Rio de Janeiro</title>
 <meta name="description" content="Interiores, consultoria e reformas com Yasmim Rodriguez no Rio de Janeiro e à distância. Consultoria online e presencial com moodboard e plano de ação.">
 <meta property="og:type" content="website">
@@ -281,6 +282,53 @@ html.shot .mask>span{transform:none!important}
 :root{--bg:#f7f0e8;--bg2:#efdfd2;--paper:#fcf7f0;--ink:#2e1d1a;--muted:#75594f;--deep:#2a1712;--deep2:#3d211a;--acc:#a8513c;--acc2:#c96f52;--onacc:#fff3ea;--line:rgba(120,70,50,.22);--serif:'Instrument Serif',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
 h1,h2{font-weight:400;letter-spacing:.005em}
 </style>
+<style id="motion-scroll-v2">
+/* Animacao de scroll perceptivel no mobile, repetindo ao subir e descer.
+   Estado escondido so com html.js, rearma so fora da vista (ver script). */
+html,body{overflow-x:clip}
+html.js .rv{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.3,.7,.2,1),transform .9s cubic-bezier(.3,.7,.2,1);transition-delay:0s!important}
+html.js .rv-l{transform:translateX(-52px) translateY(18px)}
+html.js .rv-r{transform:translateX(52px) translateY(18px)}
+html.js .rv-z,html.js figure.rv,html.js .ph.rv,html.js .portrait.rv{transform:translateY(42px) scale(.955)}
+html.js .card.rv,html.js .pain.rv,html.js .step.rv,html.js .stat.rv,html.js .qa.rv,html.js .dif.rv,html.js .modal-card.rv,html.js .check-card.rv,html.js .chan a.rv{transform:translateY(42px) scale(.97)}
+html.js .rv.in{opacity:1;transform:none;transition-delay:var(--rd,0s)!important}
+/* titulo de secao sobe por tras de mascara */
+html.js .rv h2 .ml,html.js h2.rv .ml{display:block;overflow:hidden;padding-bottom:.15em;margin-bottom:-.15em}
+html.js .rv h2 .ml>span,html.js h2.rv .ml>span{display:block;transform:translateY(118%);transition:transform .95s cubic-bezier(.3,.7,.2,1);transition-delay:0s}
+html.js .rv.in h2 .ml>span,html.js h2.rv.in .ml>span{transform:none;transition-delay:calc(var(--rd,0s) + .1s)}
+/* imagem de projeto assenta de leve escala, sem mexer em parallax nem hover */
+html.js figure.rv img:not([data-par]):not([data-plx]),html.js .ph.rv img:not([data-par]):not([data-plx]){transform:scale(1.13);transition:transform 1.15s cubic-bezier(.3,.7,.2,1);transition-delay:0s}
+html.js figure.rv.in img:not([data-par]):not([data-plx]),html.js .ph.rv.in img:not([data-par]):not([data-plx]){transform:scale(1);transition-delay:var(--rd,0s)}
+html.js .gal figure.rv.in:hover img:not([data-par]){transform:scale(1.06);transition-delay:0s}
+html.js .ph.rv.in:hover img:not([data-par]){transform:scale(1.05);transition-delay:0s}
+/* hero em cascata no carregamento, tambem no mobile */
+html.js .hero .mask>span{animation:none;transform:translateY(118%);transition:transform 1.05s cubic-bezier(.3,.7,.2,1)}
+html.js body.loaded .hero .mask>span{transform:none}
+html.js body.loaded .hero .mask:nth-child(2)>span{transition-delay:.14s}
+html.js body.loaded .hero .mask:nth-child(3)>span{transition-delay:.28s}
+html.js .hero .eyebrow,html.js .hero .lead,html.js .hero .ctas,html.js .hero .proof{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.3,.7,.2,1),transform .9s cubic-bezier(.3,.7,.2,1)}
+html.js body.loaded .hero .eyebrow{opacity:1;transform:none;transition-delay:.05s}
+html.js body.loaded .hero .lead{opacity:1;transform:none;transition-delay:.52s}
+html.js body.loaded .hero .ctas{opacity:1;transform:none;transition-delay:.68s}
+html.js body.loaded .hero .proof{opacity:1;transform:none;transition-delay:.84s}
+html.js .hline>span{transition:transform 1.05s cubic-bezier(.3,.7,.2,1)}
+html.js .hero .fadeup,html.js .page-hero .fadeup{transition:opacity .95s cubic-bezier(.3,.7,.2,1),transform .95s cubic-bezier(.3,.7,.2,1)}
+@media(max-width:640px){
+ html.js .rv{transform:translateY(42px)}
+ html.js .rv-l{transform:translateX(-40px) translateY(16px)}
+ html.js .rv-r{transform:translateX(40px) translateY(16px)}
+ html.js .rv-z,html.js figure.rv,html.js .ph.rv,html.js .portrait.rv{transform:translateY(38px) scale(.955)}
+ html.js .card.rv,html.js .pain.rv,html.js .step.rv,html.js .stat.rv,html.js .qa.rv,html.js .dif.rv,html.js .modal-card.rv,html.js .check-card.rv{transform:translateY(38px) scale(.97)}
+ html.js .rv.in{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html.js .rv,html.js .hero .eyebrow,html.js .hero .lead,html.js .hero .ctas,html.js .hero .proof{opacity:1!important;transform:none!important}
+ html.js .rv h2 .ml>span,html.js h2.rv .ml>span,html.js .hero .mask>span{transform:none!important}
+ html.js figure.rv img,html.js .ph.rv img{transform:none!important}
+}
+html.shot .rv,html.shot .hero .eyebrow,html.shot .hero .lead,html.shot .hero .ctas,html.shot .hero .proof{opacity:1!important;transform:none!important}
+html.shot .rv h2 .ml>span,html.shot h2.rv .ml>span,html.shot .hero .mask>span{transform:none!important}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -418,8 +466,27 @@ function onScroll(){
  });
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting);});},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+/* reveal repetido e perceptivel: entra ao cruzar a faixa util da tela,
+   rearma so quando sai de vez da vista, sem piscar no caminho */
+(function(){
+ var rvs=[].slice.call(document.querySelectorAll('.rv'));
+ rvs.forEach(function(el){
+  var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.classList&&c.classList.contains('rv')}):[];
+  el.style.setProperty('--rd',(Math.min(Math.max(sibs.indexOf(el),0),4)*90)+'ms');
+ });
+ document.querySelectorAll('.rv h2,h2.rv').forEach(function(h){
+  if(h.querySelector('.ml'))return;
+  var w=document.createElement('span');w.className='ml';
+  var inner=document.createElement('span');inner.innerHTML=h.innerHTML;
+  w.appendChild(inner);h.innerHTML='';h.appendChild(w);
+ });
+ var ioIn=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:0,rootMargin:'-8% 0px -10% 0px'});
+ var ioOut=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)e.target.classList.remove('in')})},{threshold:0,rootMargin:'0px 0px 0px 0px'});
+ rvs.forEach(function(el){ioIn.observe(el);ioOut.observe(el)});
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  if(!document.getElementById('intro'))document.body.classList.add('loaded');
+ })});
+})();
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){
  if(!e.isIntersecting)return;var el=e.target;cio.unobserve(el);
  var end=parseFloat(el.getAttribute('data-count')),pre=el.getAttribute('data-pre')||'',suf=el.getAttribute('data-suf')||'';
